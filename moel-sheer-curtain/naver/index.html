@@ -6,7 +6,7 @@
 <title>MOEL 상세페이지 — 네이버 시안</title>
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');   
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@1,600&display=swap');   
 :root {
   --w: 860px;
   --bg: #ffffff;
@@ -452,6 +452,34 @@ b, strong { font-weight: 700; }
 .dark .ph { background: repeating-linear-gradient(45deg, #36322e, #36322e 14px, #3d3934 14px, #3d3934 28px); border-color: #6b6258; color: #b5a993; }
 body.final .todo { display: none; }
 
+
+.fbar { display: flex; width: fit-content; align-items: center; gap: 16px; margin: 130px auto 0; padding: 10px 28px 10px 10px; border: 1px solid var(--line); border-radius: 40px; background: #fff; }
+.fbar .tag { background: var(--dark); color: #f4f1ec; font-size: 16px; font-weight: 700; letter-spacing: .16em; padding: 10px 20px; border-radius: 30px; }
+.fbar .t { font-size: 25px; font-weight: 400; letter-spacing: -.03em; }
+.fbar .t b { font-weight: 800; }
+.vidsec { padding: 0; }
+.vidsec iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.reelcard { margin: 0; background: linear-gradient(rgba(43,40,37,.86), rgba(43,40,37,.8)), url(../images/007-7-1_close.jpg) center / cover; color: #f4f1ec; padding: 50px 0 40px; overflow: hidden; }
+.reelcard h3 { padding: 0 80px; }
+.reelcard h3 { font-size: 34px; font-weight: 300; letter-spacing: -.04em; }
+.reelcard p { padding: 0 80px; font-size: 19px; color: rgba(244,241,236,.68); margin-top: 14px; }
+.reelcard .pick { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.25em; font-weight: 600; color: #c4aa84; line-height: 1; }
+.collage { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 170px; gap: 12px; padding: 0 80px; margin-top: 36px; }
+.collage img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 8px; }
+.collage .c1 { grid-column: 1 / 3; grid-row: 1 / 3; }
+.collage .c3 { grid-column: 4; grid-row: 1 / 3; }
+.collage .c6 { grid-column: 2 / 4; }
+.collage .blurcell { position: relative; overflow: hidden; border-radius: 8px; }
+.collage .blurcell::before { content: ""; position: absolute; inset: -20px; background: var(--bg) center / cover; filter: blur(16px); }
+.collage .blurcell img { position: relative; object-fit: cover; border-radius: 0; margin: 0 auto; }  /* 폭 %로 크롭 정도 조절: 작을수록 덜 잘림 */
+.collage .c5 img { width: 95%; }
+.collage .c6 img { width: 70%; }
+.reelcard .hl { background: rgba(196,170,132,.26); padding: 2px 8px; }
+.reelcard h3 b { font-weight: 800; }
+.reel { position: relative; height: 320px; margin-top: 18px; }
+.reel .slide { position: absolute; left: 50%; top: 50%; width: 185px; height: 215px; margin: -107px 0 0 -92px; border-radius: 8px; overflow: hidden; will-change: transform; }
+.reel .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
 .h2.roomy { line-height: 1.5; }
 .dot-em .d { position: relative; display: inline-block; }
 .dot-em .d::before { content: ''; position: absolute; left: 50%; top: 0; width: 7px; height: 7px; margin-left: -3.5px;
@@ -660,7 +688,7 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
   </div>
 </section>
 
-<section data-sec="03_브랜드신뢰" class="sec">
+<section data-sec="03_브랜드신뢰" class="sec" style="padding-bottom: 40px;">
   <div class="label">From Factory to Home</div>
   <h2 class="h2 roomy"><span class="light">매장에서 직접 보고 고르던 커튼,</span><br>이제 <span class="dot-em"><span class="d">온</span><span class="d">라</span><span class="d">인</span></span>으로.</h2>
   <p class="body">공장 직영으로 직접 만들고 시공해 온 경험 그대로,<br>집에서도 편하게 고를 수 있도록 준비했습니다.</p>
@@ -669,7 +697,28 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
     <div class="stat" data-gif="install"><div class="k">Install</div><div class="v"><span id="cntInstall">22,000</span><span class="plus">+</span></div><div class="d">누적 시공 경험</div></div>
     <div class="stat"><div class="k">Expert</div><div class="v">1:1 상담</div><div class="d">커튼 전문가가 직접 안내</div></div>
   </div>
-  <div class="ph" style="margin-top:80px;height:460px;">사진 필요: 매장 · 공장 · 실제 시공 사진</div>
+  <div class="fbar"><span class="tag">ON AIR</span><span class="t">방송에서도 소개된 <b>모엘 직영 공장</b></span></div>
+</section>
+
+<section class="vidsec" data-video="03-1_공장영상">
+  <iframe src="https://www.youtube.com/embed/4tWi1DwTbj4" title="생방송 투데이 - 맞춤 제작 커튼 공장 소개" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</section>
+
+<section data-sec="03-2_리얼설치샷" class="reel-sec">
+  <div class="reelcard">
+    <h3>유저들의 <b>리얼 설치샷</b></h3>
+    <p><span class="hl">모엘 커튼</span>을 <span class="pick">픽!</span> 한 유저들의 시공 사진들입니다.</p>
+    <div class="collage">
+      <img class="c1" src="../images/install_05.jpg" alt="실제 설치 사진">
+      <img class="c2" src="../images/install_03.jpg" alt="실제 설치 사진">
+      <img class="c3" src="../images/install_09.jpg" alt="실제 설치 사진">
+      <img class="c4" src="../images/install_07.jpg" alt="실제 설치 사진">
+      <div class="blurcell c5" style="--bg:url(../images/install_04.jpg)"><img src="../images/install_04.jpg" alt="실제 설치 사진"></div>
+      <div class="blurcell c6" style="--bg:url(../images/install_06.jpg)"><img src="../images/install_06.jpg" alt="실제 설치 사진"></div>
+      <img class="c7" src="../images/install_13.jpg" alt="실제 설치 사진">
+    </div>
+    <div class="reel" id="reel" data-gif="reel" hidden></div>  <!-- 캐러셀(애니메이션)판: hidden 제거하면 표시 -->
+  </div>
 </section>
 
 <section data-sec="04_주문방법" class="sec stone">
@@ -1127,7 +1176,25 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
     });
   }
 
-  const ANIMS = { title: { loop: LOOP, pose: wmPose }, install: { loop: 5, pose: countPose }, cta: { loop: 2.4, pose: ctaPose }, measure: { loop: 8, pose: measurePose, still: .44 } };
+
+  const REEL = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];  // images/install_NN.jpg
+  const reelEl = document.getElementById('reel');
+  reelEl.innerHTML = REEL.map(n => `<div class="slide"><img src="${PHOTO}install_${String(n).padStart(2, '0')}.jpg" alt="실제 설치 사진"></div>`).join('');
+  const N = REEL.length, HOLD = .6;   // 한 장당 정지 비율(나머지는 이동)
+  function reelPose(t) {
+    const u = t * N, k = Math.floor(u), f = u - k;
+    const s = k + ease(clamp01((f - HOLD) / (1 - HOLD)));
+    reelEl.querySelectorAll('.slide').forEach((el, i) => {
+      let d = ((i - s) % N + N) % N; if (d > N / 2) d -= N;          // 중앙 기준 거리(순환)
+      const c = Math.max(0, 1 - Math.abs(d));
+      el.style.transform = `translateX(${d * 220}px) scale(${1 + .22 * c})`;
+      el.style.zIndex = Math.round(c * 10);
+      el.style.boxShadow = `0 14px 32px rgba(0,0,0,${(.55 * c).toFixed(2)})`;
+      el.style.opacity = Math.abs(d) > 2.6 ? 0 : .6 + .4 * c;
+    });
+  }
+
+  const ANIMS = { reel: { loop: 15, pose: reelPose }, title: { loop: LOOP, pose: wmPose }, install: { loop: 5, pose: countPose }, cta: { loop: 2.4, pose: ctaPose }, measure: { loop: 8, pose: measurePose, still: .44 } };
   if (HASH.has('frame')) {
     const [i, n] = HASH.get('frame').split('/').map(Number), only = HASH.get('anim');
     for (const [k, an] of Object.entries(ANIMS)) an.pose(!only || only === k ? i / n : 1);
