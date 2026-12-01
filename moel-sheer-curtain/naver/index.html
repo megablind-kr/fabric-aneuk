@@ -6,7 +6,7 @@
 <title>MOEL 상세페이지 — 네이버 시안</title>
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@1,400;1,600&family=Noto+Serif+KR:wght@300;400&display=swap');   
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@1,400;1,600&family=Noto+Serif+KR:wght@300;400&display=swap');   
 :root {
   --w: 860px;
   --bg: #ffffff;
@@ -575,18 +575,18 @@ body.final .todo { display: none; }
 .ev .rnote { position: relative; font-size: 15px; color: rgba(90,98,124,.42); margin-top: 12px; }
 .ev .evsub { background: var(--e-base); text-align: center; padding: 12px 80px 46px; font-size: 27px; line-height: 1.65; color: var(--e-text); }
 .ev .evsub b { font-weight: 800; color: #3a4052; }
-.ev .gift { padding: 46px 80px; position: relative; border-top: 1px solid var(--e-line); background: var(--e-alt); }
+.ev .gift { padding: 32px 80px; position: relative; border-top: 1px solid var(--e-line); background: var(--e-alt); }
 .ev .gift.alt { background: var(--e-alt); }
-.ev .gtag { display: inline-block; padding: 9px 28px; border-radius: 99px; font-size: 22px; font-weight: 700; letter-spacing: .08em; color: #7d869c;
+.ev .gtag { display: inline-block; padding: 6px 20px; border-radius: 99px; font-size: 17px; font-weight: 700; letter-spacing: .08em; color: #7d869c;
   background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.38)); -webkit-backdrop-filter: blur(8px) saturate(1.4); backdrop-filter: blur(8px) saturate(1.4);
   border: 1.5px solid rgba(255,255,255,.95); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(125,134,156,.12), 0 8px 18px rgba(80,92,125,.2); text-shadow: 0 1px 0 rgba(255,255,255,.7); }
-.ev .gift h3 { font-size: 38px; font-weight: 400; line-height: 1.4; letter-spacing: -.03em; margin-top: 18px; color: #3a4052; }
+.ev .gift h3 { font-size: 30px; font-weight: 400; line-height: 1.35; letter-spacing: -.03em; margin-top: 12px; color: #3a4052; }
 .ev .gift h3 b { font-weight: 800; }
-.ev .gift p { font-size: 24px; color: var(--e-text); line-height: 1.6; margin-top: 10px; }
+.ev .gift p { font-size: 20px; color: var(--e-text); line-height: 1.5; margin-top: 8px; }
 .ev .gift p b { color: #3a4052; background: linear-gradient(transparent 55%, rgba(239,230,166,.95) 55%); }
 .ev .g1 { display: grid; grid-template-columns: 1fr 250px; align-items: center; gap: 20px; }
 .ev .coin { width: 230px; height: 230px; }
-.ev .g1 h3 { font-size: 33px; white-space: nowrap; }
+.ev .g1 h3 { font-size: 28px; white-space: nowrap; }
 .ev .giftimg { width: 290px; height: 162px; display: block; overflow: visible; border-radius: 18px; box-shadow: 0 14px 30px rgba(50,56,78,.22); }
 .ev .g1.wide { grid-template-columns: 1fr 290px; }
 .ev .ticket2 { width: 290px; height: 253px; border-radius: 22px; box-shadow: 0 14px 30px rgba(50,56,78,.22); display: block; overflow: visible; }
@@ -608,10 +608,10 @@ body.final .todo { display: none; }
 .ev .gp { margin-top: 36px; text-align: center; }
 .ev .apply { margin: 54px auto 0; padding: 26px 30px; background: #fff; border-radius: 12px; font-size: 22px; line-height: 1.6; color: var(--e-text); }
 .ev .apply b { display: block; font-size: 24px; font-weight: 800; color: #3a4052; margin-bottom: 4px; }
-.ev .evnote { background: var(--e-dark); color: #fff; padding: 40px 60px 42px; display: grid; grid-template-columns: 150px 1fr; gap: 20px; }
-.ev .evnote h4 { font-size: 26px; font-weight: 700; }
-.ev .evnote ul { list-style: none; font-size: 19px; line-height: 1.65; color: rgba(255,255,255,.8); }
-.ev .evnote li { position: relative; padding-left: 16px; margin-bottom: 8px; }
+.ev .evnote { background: var(--e-dark); color: #fff; padding: 40px 60px 42px; display: grid; grid-template-columns: 120px 1fr; gap: 16px; }
+.ev .evnote h4 { font-size: 21px; font-weight: 700; }
+.ev .evnote ul { list-style: none; font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,.8); }
+.ev .evnote li { position: relative; padding-left: 13px; margin-bottom: 6px; }
 .ev .evnote li::before { content: '-'; position: absolute; left: 0; }
 </style>
 <script>
@@ -837,7 +837,7 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
 
 <section data-sec="03-4_포토후기이벤트" class="ev">
   <div class="evhead">
-    <svg class="arc" viewBox="0 0 520 130" aria-label="Photo Review"><defs><path id="evarc" d="M30 120 Q260 -30 490 120"/></defs><text font-family="Pretendard" font-size="44" font-weight="700" letter-spacing="1" fill="#efe6a6" text-anchor="middle"><textPath href="#evarc" startOffset="50%">Photo Review</textPath></text></svg>
+    <svg class="arc" viewBox="0 0 520 130" aria-label="Photo Review"><defs><path id="evarc" d="M30 120 Q260 -30 490 120"/></defs><text font-family="'Dancing Script', cursive" font-size="60" font-weight="400" letter-spacing="0" fill="#efe6a6" text-anchor="middle"><textPath href="#evarc" startOffset="50%">Photo Review</textPath></text></svg>
     <h2>EVENT</h2>
     <p>모엘과 함께한 우리 집 풍경을 공유해 주세요!<br>더 부드러운 빛, 더 감각적인 공간.</p>
     <div class="photos">
@@ -854,8 +854,6 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
     </div>
     <div class="rnote">* 포토리뷰 예시 이미지입니다.</div>
   </div>
-  <div class="evsub">제품 구매 후 <b>N포토리뷰</b>를 남겨주신 모든 분께<br>포인트를 적립해 드립니다.</div>
-
   <div class="gift">
     <div class="g1">
       <div>
