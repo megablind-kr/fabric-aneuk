@@ -394,8 +394,10 @@ b, strong { font-weight: 700; }
 .qtydemo .qty span { width: 50px; text-align: center; font-size: 24px; line-height: 52px; color: var(--sub); }
 .qtydemo .qty b { width: 90px; text-align: center; font-size: 24px; line-height: 52px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
 .calc .formula2 { font-size: 25px; }
-.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 30px; }
-.part { background: #fff; padding: 26px; }
+.parts { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 30px; }
+.part { background: #fff; padding: 30px; display: grid; grid-template-columns: 340px 1fr; column-gap: 40px; align-content: center; }
+.part > :first-child { grid-row: 1 / span 4; }
+.part h4 { margin-top: 0; align-self: end; }
 .part .ph { height: 200px; font-size: 18px; }
 .part h4 { font-size: 25px; font-weight: 800; margin-top: 18px; }
 .part .eq { margin-top: 10px; font-size: 18px; line-height: 1.5; }
@@ -407,7 +409,8 @@ b, strong { font-weight: 700; }
 .part .pnote { margin-top: 6px; font-size: 16px; color: var(--warn); font-weight: 600; }
 .kit, .addon, .install { display: grid; gap: 24px; margin-top: 60px; }
 .kit { grid-template-columns: 1fr 1fr; }
-.addon, .install { grid-template-columns: repeat(3, 1fr); }
+.install { grid-template-columns: repeat(3, 1fr); }
+.addon { grid-template-columns: repeat(2, 1fr); }
 .kit .ph { height: 300px; font-size: 18px; }
 .addon .ph, .install .ph { height: 200px; font-size: 16px; padding: 16px; }
 .kit h4, .addon h4, .install h4 { font-size: 24px; font-weight: 800; margin-top: 16px; }
@@ -525,9 +528,12 @@ body.final .todo { display: none; }
   border-radius: 50%; background: currentColor; }
 
 .lineup .cell .swatch[data-code="007-12-1"], .lineup .cell .swatch[data-code="007-13-1"] { background-size: 250% auto; }
+.calc .head { border-bottom: 0; padding-bottom: 0; }
+.calc .head + p { margin-top: 12px; }
+.calc + .calc { border-top: 1px solid var(--ink); padding-top: 80px; }
 .calc .head .ctag { margin-left: auto; align-self: center; font-style: normal; font-size: 18px; font-weight: 700; padding: 7px 16px; border-radius: 999px; border: 1.5px solid var(--line); color: var(--sub); background: #fff; }
 .calc .head .ctag.on { border-color: var(--accent); background: var(--accent); color: #fff; }
-.cdesc { margin-top: 26px; font-size: 23px; line-height: 1.6; }
+.cdesc { margin-top: 26px; font-size: 23px; line-height: 1.6; white-space: nowrap; }
 .fab .pcap { position: absolute; right: 26px; bottom: 22px; color: #fff; text-align: right; font-size: 17px; font-weight: 700; line-height: 1.35;
   text-shadow: 0 1px 3px rgba(0,0,0,.45), 0 2px 12px rgba(0,0,0,.35); pointer-events: none; }
 .fab .pcap small { display: block; font-size: 14px; font-weight: 500; }
@@ -633,13 +639,10 @@ const FABRICS = [
 
 const RAILS = [
   { name: '커튼레일', minus: 3, note: '스냅형으로 설치할 경우 −4cm', photo: 'rail', dim: [402, 702] },
-  { name: '커튼봉 + 링', minus: 9 },
 ];
 
 const HARDWARE = [
   { id: 'rail', name: '커튼레일', minus: 3, note: '스냅형으로 설치하면 4cm' },
-  { id: 'double', name: '이중 레일', minus: 3, todo: true },
-  { id: 'rod', name: '커튼봉 + 링', minus: 9 },
 ];
 const PLEATS = [
   { id: 'b2m', name: '2배 나비주름 + 형상기억', ratio: 2, butterfly: true, memory: true, badge: 'MD 추천' },
@@ -780,7 +783,7 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
       <div class="d">
         <h4><span class="sn">1</span>가로 · 세로 사이즈 입력</h4>
         <p>가로는 실측한 사이즈 그대로,<br>세로는 실측에서 <b class="em">레일 높이를 뺀 길이</b></p>
-        <p class="lim">* 부자재(레일, 커튼봉+링) 종류별 높이와 실측 방법은 페이지 하단을 참고해 주세요.</p>
+        <p class="lim">* 부자재(커튼레일) 높이와 실측 방법은 페이지 하단을 참고해 주세요.</p>
       </div>
     </div>
     <div class="st">
@@ -1009,16 +1012,15 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
   <h2 class="h2">가로는 그대로,<br><span class="light">세로만 계산해 주세요</span></h2>
 
   <div class="calc">
-    <div class="head"><span class="s">WIDTH</span><h3>가로 사이즈</h3><em class="ctag">계산 없이 그대로</em></div>
+    <div class="head"><h3>가로 사이즈</h3></div>
     <p class="cdesc">실측한 가로 길이를 <b>그대로 수량 옵션</b>에 입력해 주세요.</p>
     <div class="qtydemo"><span class="lb">실측 가로 320cm</span><i class="arr"></i><div class="qty"><span>−</span><b>320</b><span>+</span></div></div>
   </div>
 
   <div class="calc">
-    <div class="head"><span class="s">HEIGHT</span><h3>세로 사이즈</h3><em class="ctag on">부자재 높이만큼 빼기</em></div>
-    <p class="cdesc">커튼을 레일·커튼봉에 걸면 그 높이만큼 아래로 내려가기 때문에<br>설치할 <b>부자재에 따라 빼는 길이</b>가 달라요.</p>
+    <div class="head"><h3>세로 사이즈</h3></div>
+    <p class="cdesc">레일에 걸면 그 높이만큼 내려가요. 설치할 <b>부자재에 따라 빼는 길이</b>가 달라요.</p>
     <div class="formula2">실측한 세로 길이 − 부자재 높이 = 입력할 세로 길이</div>
-    <p class="fdesc">* 부자재는 커튼을 거는 커튼레일, 커튼봉 + 링 등을 말해요.</p>
     <div class="parts" id="rails"></div>
   </div>
 </section>
@@ -1035,13 +1037,12 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
 <section data-sec="14_추가상품" class="sec stone">
   <div class="label">Add-on</div>
   <h2 class="h2">추가 상품 구성</h2>
-  <p class="body">레일 · 커튼봉 · 자석 타이백은 기본 상품에 포함되어 있지 않아요.<br>필요하면 추가상품으로 함께 주문해 주세요.</p>
+  <p class="body">커튼레일 · 자석 타이백은 기본 상품에 포함되어 있지 않아요.<br>필요하면 추가상품으로 함께 주문해 주세요.</p>
   <div class="addon">
     <div><img class="pimg" src="../images/rail.jpg" alt="커튼레일"><h4>커튼레일</h4><p>4자 ~ 16자<br><small>예) 8자 (130~240cm) · 롤러 32개</small></p></div>
-    <div><div class="ph">사진 필요: 커튼봉 + 링</div><h4>커튼봉 + 링</h4><p>핀형 · 링 포함<br><small>예) 25mm 화이트 8자 (125~240cm) · 링 28개</small></p></div>
     <div><div class="ph">사진 필요: 자석 타이백</div><h4>자석 타이백</h4><p>자석으로 간편하게<br>커튼을 묶어 정리</p></div>
   </div>
-  <div class="notebox"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.8 12.4l3.4 3.4 7-7.2"/></svg><span>커튼레일 또는 커튼봉 + 링 선택 시 <b>설치 부품(피스, 스냅 등)</b>이 함께 발송돼요.</span></div>
+  <div class="notebox"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.8 12.4l3.4 3.4 7-7.2"/></svg><span>커튼레일 선택 시 <b>설치 부품(피스, 스냅 등)</b>이 함께 발송돼요.</span></div>
 </section>
 
 <section data-sec="16_주문제작안내" class="sec">
