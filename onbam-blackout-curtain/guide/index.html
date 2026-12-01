@@ -8,7 +8,7 @@
 <script>
 
 const BRAND = {
-  name: '메가창',
+  name: 'ANEUK FABRIC',
   collection: 'ONBAM',
   collectionKo: '온밤',
 };
@@ -18,10 +18,18 @@ const PHOTO = '../images/';
 const GUIDE_URL = '../guide/';
 
 const FABRICS = [
-  { // TODO: 온밤 원단·컬러 확정 후 교체 (사진은 ../images/<코드>_vase.jpg)
-    no: '01', name: '온밤 100% 암막', mix: '(혼용률 입력 필요)', thin: 0, en: 'Onbam Blackout',
-    tagline: '', texture: '', mood: '', space: '',
-    colors: [{ code: 'onbam-01', name: '(컬러명)', hex: '#6b645d' }],
+  {
+    no: '01', name: '온밤 암막', mix: '100% 암막 · 방풍 · 방온 · 방한', en: 'Onbam Blackout',
+    colors: [
+      { code: '01', key: 'ivory', name: '아이보리', hex: '#d8d4cc' },
+      { code: '02', key: 'beige', name: '베이지', hex: '#d4cdc0' },
+      { code: '03', key: 'gray', name: '그레이', hex: '#d2d0cb' },
+      { code: '04', key: 'pink', name: '핑크', hex: '#d9c4ba' },
+      { code: '06', key: 'blue', name: '블루', hex: '#7fa0c0' },
+      { code: '07', key: 'coolblue', name: '쿨블루', hex: '#9199a8' },
+      { code: '08', key: 'mint', name: '민트', hex: '#8fabb3' },
+      { code: '09', key: 'darkgray', name: '다크그레이', hex: '#797a7a' }
+    ],
   },
 ];
 
@@ -48,8 +56,8 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
 </script>
 <style>
 :root {
-  --bg: #f6f3ee; --card: #fff; --ink: #1f1d1a; --sub: #77716a; --line: #e6e0d7;
-  --dark: #2b2825; --accent: #a08c72; --soft: #efebe5; --warn: #b0503a;
+  --bg: #f8f3e8; --card: #fff; --ink: #1f1d1a; --sub: #77716a; --line: #e6dcc8;
+  --dark: #2a231d; --accent: #8b7565; --soft: #f1e9d9; --warn: #b0503a;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { overflow-x: hidden; }
@@ -290,9 +298,9 @@ body.final .todo { display: none; }
     <p class="err" id="sizeErr"></p>
   </section>
 
-    <section class="step" data-title="원단 · 컬러">
-    <h2>원단과 컬러를 골라 주세요</h2>
-    <p class="lead">원하는 컬러를 골라 주세요.<br>고른 컬러가 아래 예시 그림에 바로 반영돼요.</p>
+    <section class="step" data-title="컬러">
+    <h2>컬러를 골라 주세요</h2>
+    <p class="lead">8가지 컬러 모두 100% 암막 원단이에요.<br>고른 컬러가 아래 예시 그림에 바로 반영돼요.</p>
     <div class="pv-mini" data-pv></div>
     <div id="fabrics"></div>
   </section>
@@ -389,9 +397,9 @@ body.final .todo { display: none; }
     ${h.photo ? `<img class="hwph" src="${PHOTO}${h.photo}.jpg" alt="${h.name}">` : `<svg viewBox="0 0 54 28">${HW_ICON[h.id]}</svg>`}<span class="t">${h.name}</span><span class="s">${h.own ? '높이를 직접 입력해 빼요' : `세로 −${h.minus}cm · 추가상품 필수`}</span></label>`).join('');
 
   $('fabrics').innerHTML = FABRICS.map(f => `<div class="fabric">
-      <div class="fh"><b><i>${f.no}</i>${f.name}</b><small>${f.mix}</small></div>
+      <div class="fh"><b>${f.name}</b><small>${f.mix}</small></div>
       <div class="chips">${f.colors.map(c => `<label class="chip"><input type="radio" name="color" value="${c.code}"${c.code === FABRICS[0].colors[0].code ? ' checked' : ''}>
-        <div class="tex" style="background-image:url(${PHOTO}${c.code}_vase.jpg);background-color:${c.hex}"></div><span>${c.name}</span></label>`).join('')}</div>
+        <div class="tex" style="background-image:url(${PHOTO}${c.code}_${c.key}_fold.jpg);background-color:${c.hex};background-size:cover;background-position:center"></div><span>${c.name}</span></label>`).join('')}</div>
     </div>`).join('');
 
   const PLEAT_DESC = { 1: '주름 없는 평평한 가림막 형태', 1.5: '자연스러운 주름', 2: '풍성한 볼륨감, 호텔 같은 분위기' };
@@ -513,11 +521,11 @@ body.final .todo { display: none; }
     $('priceTodo').innerHTML = PRICING.sample ? '' : '';
     const fd = (no, label, val, opt = {}) => `<div class="fd"><span class="no">${no}</span><label>${label}</label>
       <div class="box${opt.sel ? ' sel' : ''}${opt.off ? ' off' : ''}">${val}</div>${opt.hint ? `<div class="hint">${opt.hint}</div>` : ''}</div>`;
-    const optText = `${W} / ${H} / ${fabric.no} ${fabric.name} / ${color.name} / ${pleat.name}`;
+    const optText = `${W} / ${H} / ${fabric.name} / ${color.code} ${color.name} / ${pleat.name}`;
     $('nv').innerHTML = `<div class="pt">옵션 선택</div>
       ${fd(1, '가로 사이즈(cm)를 입력해주세요.', W, { hint: '실측 가로 그대로' })}
       ${fd(2, `세로 사이즈(1~${LIMIT.maxHeight}cm)를 입력해주세요.`, H, { hint: `실측 ${measH} − ${hw.name} ${hw.minus}` })}
-      ${fd(3, '원단 및 색상', `${fabric.no} ${fabric.name} / ${color.name}`, { sel: 1 })}
+      ${fd(3, '컬러', `${fabric.name} / ${color.code} ${color.name}`, { sel: 1 })}
       ${fd(4, '주름 형태', pleat.name, { sel: 1 })}
       ${fd(5, '가로 사이즈 추가', '가로 1cm 추가', { sel: 1 })}
       <div class="picked"><p>${optText}</p>
@@ -532,7 +540,7 @@ body.final .todo { display: none; }
     document.querySelectorAll('[data-pv]').forEach(el => el.innerHTML = '');
     const pv = steps[cur].querySelector('[data-pv]');
     if (pv && !inErr && !sizeErr) pv.innerHTML = draw(W, H, measH, hw, color, pleat, open, loc) +
-      `<div class="zoom"><i style="background-image:url(${PHOTO}${color.code}_vase.jpg);background-color:${color.hex}"></i><span>${fabric.name}<br><b>${color.name}</b></span></div>` +
+      `<div class="zoom"><i style="background-image:url(${PHOTO}${color.code}_${color.key}_fold.jpg);background-color:${color.hex};background-size:cover;background-position:center"></i><span>${fabric.name}<br><b>${color.name}</b></span></div>` +
       (cur >= 4 ? `<div class="zoom pz"><div class="lens">${pleatZoom(pleat, color)}</div><span>주름 확대<br><b>${pleat.ratio === 1 ? '1배 평주름' : pleat.butterfly ? '나비주름' : '평주름'}</b></span></div>` : '');
 
     const err = [ loc ? '' : 'loc', inErr, inErr || sizeErr ][cur] || '';
