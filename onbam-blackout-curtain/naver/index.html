@@ -399,12 +399,13 @@ b, strong { font-weight: 700; }
 .qtydemo .qty span { width: 50px; text-align: center; font-size: 24px; line-height: 52px; color: var(--sub); }
 .qtydemo .qty b { width: 90px; text-align: center; font-size: 24px; line-height: 52px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
 .calc .formula2 { font-size: 25px; }
-.parts { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 30px; }
-.part { background: #fff; padding: 30px; display: grid; grid-template-columns: 340px 1fr; column-gap: 40px; align-content: center; }
+.parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 30px; }
+.part { background: #fff; padding: 30px; display: grid; grid-template-columns: 320px 1fr; column-gap: 34px; align-content: center; }
 .part > :first-child { grid-row: 1 / span 4; }
 .part h4 { margin-top: 0; align-self: end; }
 .part .ph { height: 200px; font-size: 18px; }
 .part h4 { font-size: 25px; font-weight: 800; margin-top: 18px; }
+.part .owntag { display: inline-block; vertical-align: middle; margin: -3px 10px 0 0; padding: 3px 13px 4px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 17px; font-weight: 800; letter-spacing: 0; }
 .part .eq { margin-top: 10px; font-size: 18px; line-height: 1.5; }
 .part .eq b { color: var(--accent); font-weight: 800; }
 .part .eq { white-space: nowrap; }
@@ -415,12 +416,25 @@ b, strong { font-weight: 700; }
 .kit, .addon, .install { display: grid; gap: 24px; margin-top: 60px; }
 .kit { grid-template-columns: 1fr 1fr; }
 .install { grid-template-columns: repeat(3, 1fr); }
-.addon { grid-template-columns: repeat(2, 1fr); }
+.addon { grid-template-columns: minmax(0, 1fr); }
+.addon > div { display: block; padding: 30px; }
+.addon > div > .pimg { width: 320px; height: 190px; margin: 0 auto; border-radius: 4px; }
+.addon > div h4 { margin-top: 0; text-align: center; }
+.addon > div > .pimg { margin-top: 18px; margin-bottom: 18px; }
+.addon > div > p { text-align: center; }
 .kit .ph { height: 300px; font-size: 18px; }
 .addon .ph, .install .ph { height: 200px; font-size: 16px; padding: 16px; }
 .kit h4, .addon h4, .install h4 { font-size: 24px; font-weight: 800; margin-top: 16px; }
 .kit p, .addon p, .install p { font-size: 18px; color: var(--sub); line-height: 1.5; margin-top: 4px; }
 .addon p small { font-size: 15px; }
+.addon .rtable { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 14px; font-size: 17px; border: 1px solid #e6dccb; border-radius: 10px; overflow: hidden; }
+.addon .rtable th, .addon .rtable td { padding: 9px 8px; text-align: center; border-bottom: 1px solid #efe7d9; color: var(--ink); }
+.addon .rtable thead th { background: #f1ece3; font-size: 15px; font-weight: 800; color: var(--sub); border-bottom: 1px solid #e6dccb; }
+.addon .rtable tbody th { font-weight: 800; width: 24%; }
+.addon .rtable td { font-weight: 700; }
+.addon .rtable td.st { width: 34%; font-weight: 800; background: #faf7f1; border-right: 1px solid #efe7d9; border-left: 1px solid #efe7d9; color: var(--accent); }
+.addon .rtable tbody tr:last-child th, .addon .rtable tbody tr:last-child td { border-bottom: 0; }
+.addon .rtable tbody tr:nth-child(2n) th, .addon .rtable tbody tr:nth-child(2n) td:not(.st) { border-bottom: 1px solid #e6dccb; }
 .addon > div { background: #fff; padding: 20px; }
 [data-sec="14_추가상품"] .notebox { background: #fff; margin-top: 24px; font-size: 19px; }
 .install .n { font-size: 18px; font-weight: 700; letter-spacing: .1em; color: var(--accent); margin-bottom: 10px; }
@@ -762,7 +776,8 @@ const COLORS = [
 ];
 
 const RAILS = [
-  { name: '커튼레일', minus: 3, photo: 'rail', dim: [402, 702] },
+  { tag: '자사', name: '커튼레일', minus: 3, photo: 'rail', dim: [402, 702] },
+  { name: '가지고 계신 부자재', own: true, photo: 'rod_ring', dim: [281, 796] },
 ];
 
 </script>
@@ -1174,8 +1189,9 @@ const RAILS = [
   <h2 class="h2">추가 상품 구성</h2>
   <p class="body">커튼레일 · 자석 타이백은 기본 상품에 포함되어 있지 않아요.<br>필요하면 추가상품으로 함께 주문해 주세요.</p>
   <div class="addon">
-    <div><img class="pimg" src="../images/rail.jpg" alt="커튼레일"><h4>커튼레일</h4><p>4자 ~ 16자<br><small>예) 8자 (130~240cm) · 롤러 32개</small></p></div>
-    <div><img class="pimg" src="../images/tieback.jpg" alt="자석 타이백" style="object-fit:contain"><h4>자석 타이백</h4><p style="white-space:nowrap">자석으로 간편하게 커튼을 묶어 정리</p></div>
+    <div><h4>커튼레일</h4><img class="pimg" src="../images/rail_addon.jpg" alt="커튼레일" style="width:100%;height:160px;object-fit:cover">
+      <table class="rtable"><thead><tr><th>사이즈</th><th>조절 단수</th><th>조절 가능 길이</th></tr></thead><tbody><tr><th>6자</th><td rowspan="2" class="st">2단 조절</td><td>91~180cm</td></tr><tr><th>8자</th><td>121~240cm</td></tr><tr><th>10자</th><td rowspan="2" class="st">3단 조절</td><td>101~300cm</td></tr><tr><th>12자</th><td>121~360cm</td></tr><tr><th>14자</th><td rowspan="2" class="st">4단 조절</td><td>106~420cm</td></tr><tr><th>16자</th><td>121~480cm</td></tr></tbody></table></div>
+    <div><h4>자석 타이백</h4><p style="white-space:nowrap">자석으로 간편하게 커튼을 묶어 정리</p><img class="pimg" src="../images/tieback.jpg" alt="자석 타이백" style="object-fit:contain;object-position:center"></div>
   </div>
   <div class="notebox"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.8 12.4l3.4 3.4 7-7.2"/></svg><span>커튼레일 선택 시 <b>설치 부품(피스, 스냅 등)</b>이 함께 발송돼요.</span></div>
 </section>
@@ -1414,19 +1430,21 @@ const RAILS = [
     </section>`).join('');
 
 
-  const dimSvg = ([t, b], cm) => { const x = 1385, m = (t + b) / 2;
+  const dimSvg = ([t, b], cm) => { const own = typeof cm === 'string', x = own ? 1090 : 1385, m = (t + b) / 2, w = own ? 290 : 200;
     return `<svg class="pdim" viewBox="0 0 1448 1086" aria-hidden="true">
       <path d="M0 ${t}H${x + 24}M0 ${b}H${x + 24}" stroke="#8b7565" stroke-width="5" stroke-dasharray="16 12"/>
       <path d="M${x} ${t + 4}V${b - 4}" stroke="#8b7565" stroke-width="7"/>
       <path d="M${x - 22} ${t + 34}L${x} ${t + 4}L${x + 22} ${t + 34}M${x - 22} ${b - 34}L${x} ${b - 4}L${x + 22} ${b - 34}" fill="none" stroke="#8b7565" stroke-width="7"/>
-      <rect x="${x - 100}" y="${m - 52}" width="200" height="104" rx="52" fill="#8b7565"/>
-      <text x="${x}" y="${m + 26}" text-anchor="middle" font-size="74" font-weight="800" fill="#fff">${cm}cm</text></svg>`; };
+      <rect x="${x - w / 2}" y="${m - 52}" width="${w}" height="104" rx="52" fill="#8b7565"/>
+      <text x="${x}" y="${m + (own ? 22 : 26)}" text-anchor="middle" font-size="${own ? 60 : 74}" font-weight="800" fill="#fff">${own ? cm : cm + 'cm'}</text></svg>`; };
   document.getElementById('rails').innerHTML = RAILS.map(r => `
     <div class="part">
-      ${r.photo ? `<div class="pfig"><img src="${PHOTO}${r.photo}.jpg" alt="${r.name}">${r.dim ? dimSvg(r.dim, r.minus) : ''}</div>` : `<div class="ph">사진 필요: ${r.name}</div>`}
-      <h4>${r.name}</h4>
-      <div class="eq">세로 실측 <b>− ${r.minus}cm</b> = 최종 세로 길이<small>${r.minus}cm = ${r.name} 높이</small></div>
-      <p class="exm">예) 실측 240cm → <b>${240 - r.minus}cm</b> 입력</p>
+      ${r.photo ? `<div class="pfig"><img src="${PHOTO}${r.photo}.jpg" alt="${r.name}"${r.own ? ' style="filter:brightness(1.18) contrast(1.03)"' : ''}>${r.dim ? dimSvg(r.dim, r.own ? '직접 측정' : r.minus) : ''}</div>` : `<div class="ph">사진 필요: ${r.name}</div>`}
+      <h4>${r.tag ? `<span class="owntag">${r.tag}</span>` : ''}${r.name}</h4>
+      ${r.own ? `<div class="eq">세로 실측 <b>− 직접 측정</b> = 최종 세로 길이<small>봉 · 링 높이는 규격마다 달라요</small></div>
+      <p class="exm">예) 실측 240cm − 5cm → <b>235cm</b> 입력</p>
+      <p class="pnote">* 가지고 계신 봉의 규격(굵기 · 링 높이)을 꼭 확인한 뒤 계산해 주세요.</p>` : `<div class="eq">세로 실측 <b>− ${r.minus}cm</b> = 최종 세로 길이<small>${r.minus}cm = ${r.tag ? r.tag + ' ' : ''}${r.name} 높이</small></div>
+      <p class="exm">예) 실측 240cm → <b>${240 - r.minus}cm</b> 입력</p>`}
       ${r.note ? `<p class="pnote">* ${r.note}</p>` : ''}
     </div>`).join('');
 
