@@ -254,11 +254,15 @@ b, strong { font-weight: 700; }
 .cp-vs.pin .pic > img { border-radius: 6px; object-position: center; }
 .cp-vs.pin .zoom { position: absolute; right: 14px; bottom: 14px; width: 132px; height: 132px; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
 .cp-vs.pin .zoom img { position: absolute; left: 50%; top: 50%; width: 158%; height: auto; transform: translate(-50%, -50%); }
+.cp-card .pic.sm { position: relative; }
+.cp-card .pic.sm .sl::before { content:""; position:absolute; left:-2px; top:50%; width:7px; height:7px; margin-top:-3.5px; background:#57514b; transform:rotate(45deg); }
+.cp-card .pic.sm .sl { position:absolute; left:calc(49.2% + 12px); top:46%; transform:translateY(-50%); z-index:2; padding:4px 11px; border-radius:999px; background:#57514b; color:#fff; font-size:13px; font-weight:500; white-space:nowrap; }
 .cp-card .pic .ph { height: 100%; margin: 0; padding: 0 30px; text-align: center; font-size: 16px; line-height: 1.5; }
 .cp-head + .cp-vs { margin-top: 50px; }
 .cp-vs + .cp-head { margin-top: 110px; }
 .cp-head.has-tape { position: relative; }
-.cp-tapeimg { position: absolute; right: -20px; top: 13px; width: 230px; pointer-events: none; filter: drop-shadow(0 10px 24px rgba(0,0,0,.45)); }
+.cp-tapeimg { position: absolute; right: -10px; top: 128px; width: 230px; pointer-events: none; z-index: 0; opacity: .3; filter: grayscale(.45) sepia(.25) brightness(1.08); }
+.cp-head.has-tape > *:not(.cp-tapeimg) { position: relative; z-index: 1; }
 .cp-proc { margin-top: 70px; text-align: center; }
 .cp-proc h5 { font-size: 26px; font-weight: 700; margin-top: 10px; letter-spacing: -.02em; }
 .cp-gif { background: var(--dark); }
@@ -342,7 +346,8 @@ b, strong { font-weight: 700; }
 .pleat3 > div p { font-size: 16px; letter-spacing: -.02em; white-space: nowrap; }
 .pleat4 > div p { font-size: 16px; letter-spacing: -.02em; }
 .pleat4 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 14px; margin-top: 22px; }
-.pleat4 .ph { height: auto; aspect-ratio: 4 / 3; border-radius: 6px; font-size: 16px; }
+.pleat4 .pimg4 { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; border-radius: 6px; }
+.pleat4 .ph { height: auto; aspect-ratio: 3 / 4; border-radius: 6px; font-size: 16px; }
 
 .mstep { margin-top: 90px; }
 .mstep .head { display: flex; align-items: baseline; gap: 22px; padding-bottom: 26px; border-bottom: 1px solid var(--ink); }
@@ -647,7 +652,7 @@ html { background: #fff; }
 .cp-cta p { color: var(--ink); }
 .cp-cta b { color: #7a634f; }
 .cp-cta small { color: #8d8174; }
-.cp-tapeimg { filter: drop-shadow(0 10px 22px rgba(0,0,0,.18)); }
+
 .cp-vs.pin .zoom { box-shadow: 0 8px 22px rgba(0,0,0,.22); }
 .cp-top { padding-bottom: 80px; }
 :root { --stone: #f8f3e8; --stone-2: #f5eee0; }
@@ -1059,12 +1064,12 @@ const RAILS = [
   <div class="cp-vs">
     <div class="cp-card">
       <span class="tag">소폭 원단</span>
-      <div class="pic"><div class="ph">사진 필요: 이음선이 보이는 소폭 커튼</div></div>
+      <div class="pic sm"><img src="../images/seam_narrow.jpg" alt="이음선이 보이는 소폭 커튼"><span class="sl">이음선</span></div>
       <ul class="no"><li>원단을 이어 붙여 이음선이 생겨요</li><li>빛이 들면 이음선이 더 도드라져요</li></ul>
     </div>
     <div class="cp-card us">
       <span class="tag">대폭 원단</span>
-      <div class="pic"><div class="ph">사진 필요: 이음선 없는 대폭 커튼 (같은 넓은 창)</div></div>
+      <div class="pic"><img src="../images/seam_wide.jpg" alt="이음선 없는 대폭 커튼"></div>
       <ul class="ok"><li>이음선 없이 한 장으로 매끈하게</li><li>넓은 창에서도 깔끔한 실루엣</li></ul>
     </div>
   </div>
@@ -1092,13 +1097,13 @@ const RAILS = [
   <div class="pgroup">
   <h3 class="gsub"><span class="ck"></span>주름 형태</h3>
   <div class="pleat4">
-    <div><div class="ph">사진 필요: 평주름</div>
+    <div><img class="pimg4" src="../images/pleat_flat.jpg" alt="평주름">
       <h4>평주름</h4><p>기본 주름 형태</p></div>
-    <div><div class="ph">사진 필요: 나비주름</div>
+    <div><img class="pimg4" src="../images/pleat_butterfly.jpg" alt="나비주름">
       <h4>나비주름</h4><p>상단 주름을 두 겹씩 잡은 풍성한 형태</p></div>
-    <div><div class="ph">사진 필요: 평주름 + 형상기억</div>
+    <div><img class="pimg4" src="../images/pleat_flat_memory.jpg" alt="평주름 + 형상기억">
       <h4>평주름 + 형상기억</h4><p>열처리로 세탁 후에도 주름을 유지하는 가공</p></div>
-    <div class="pick"><span class="pick-tag">추천</span><div class="ph">사진 필요: 나비주름 + 형상기억</div>
+    <div class="pick"><span class="pick-tag">추천</span><img class="pimg4" src="../images/pleat_butterfly_memory.jpg" alt="나비주름 + 형상기억">
       <h4>나비주름 + 형상기억</h4><p>나비주름의 풍성함에 형상기억 가공까지 더해,<br>세탁 후에도 주름이 그대로 유지돼요</p></div>
   </div>
   </div>
@@ -1169,7 +1174,7 @@ const RAILS = [
   <p class="body">커튼레일 · 자석 타이백은 기본 상품에 포함되어 있지 않아요.<br>필요하면 추가상품으로 함께 주문해 주세요.</p>
   <div class="addon">
     <div><img class="pimg" src="../images/rail.jpg" alt="커튼레일"><h4>커튼레일</h4><p>4자 ~ 16자<br><small>예) 8자 (130~240cm) · 롤러 32개</small></p></div>
-    <div><div class="ph">사진 필요: 자석 타이백</div><h4>자석 타이백</h4><p>자석으로 간편하게<br>커튼을 묶어 정리</p></div>
+    <div><img class="pimg" src="../images/tieback.jpg" alt="자석 타이백" style="object-fit:contain"><h4>자석 타이백</h4><p style="white-space:nowrap">자석으로 간편하게 커튼을 묶어 정리</p></div>
   </div>
   <div class="notebox"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.8 12.4l3.4 3.4 7-7.2"/></svg><span>커튼레일 선택 시 <b>설치 부품(피스, 스냅 등)</b>이 함께 발송돼요.</span></div>
 </section>
@@ -1219,6 +1224,7 @@ const RAILS = [
         <li>원사가 굵게 뭉쳐 보이는 슬럽 (원단 고유의 특성)</li>
         <li>미싱실 교체 시 스티치가 끊겼다가 이어지는 부분</li>
         <li>건조한 환경에서 정전기로 원단이 달라붙는 현상</li>
+        <li>접어서 배송되는 제품이라 운송 과정에서 생긴 주름</li>
       </ul></div>
   </div>
 </section>

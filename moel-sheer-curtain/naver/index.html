@@ -254,6 +254,9 @@ b, strong { font-weight: 700; }
 .cp-vs.pin .pic > img { border-radius: 6px; object-position: center; }
 .cp-vs.pin .zoom { position: absolute; right: 14px; bottom: 14px; width: 132px; height: 132px; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
 .cp-vs.pin .zoom img { position: absolute; left: 50%; top: 50%; width: 158%; height: auto; transform: translate(-50%, -50%); }
+.cp-card .pic.sm { position: relative; }
+.cp-card .pic.sm .sl::before { content:""; position:absolute; left:-2px; top:50%; width:7px; height:7px; margin-top:-3.5px; background:#57514b; transform:rotate(45deg); }
+.cp-card .pic.sm .sl { position:absolute; left:calc(49.2% + 12px); top:46%; transform:translateY(-50%); z-index:2; padding:4px 11px; border-radius:999px; background:#57514b; color:#fff; font-size:13px; font-weight:500; white-space:nowrap; }
 .cp-card .pic .ph { height: 100%; margin: 0; padding: 0 30px; text-align: center; font-size: 16px; line-height: 1.5; }
 .cp-head + .cp-vs { margin-top: 50px; }
 .cp-vs + .cp-head { margin-top: 110px; }
@@ -342,7 +345,8 @@ b, strong { font-weight: 700; }
 .pleat3 > div p { font-size: 16px; letter-spacing: -.02em; white-space: nowrap; }
 .pleat4 > div p { font-size: 16px; letter-spacing: -.02em; }
 .pleat4 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 14px; margin-top: 22px; }
-.pleat4 .ph { height: auto; aspect-ratio: 4 / 3; border-radius: 6px; font-size: 16px; }
+.pleat4 .pimg4 { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center; border-radius: 6px; }
+.pleat4 .ph { height: auto; aspect-ratio: 3 / 4; border-radius: 6px; font-size: 16px; }
 
 .mstep { margin-top: 90px; }
 .mstep .head { display: flex; align-items: baseline; gap: 22px; padding-bottom: 26px; border-bottom: 1px solid var(--ink); }
@@ -411,6 +415,19 @@ b, strong { font-weight: 700; }
 .kit { grid-template-columns: 1fr 1fr; }
 .install { grid-template-columns: repeat(3, 1fr); }
 .addon { grid-template-columns: repeat(2, 1fr); }
+[data-sec="13_기본구성품"].sec { padding: 100px 80px 90px; }
+.kit1 { position: relative; margin-top: 36px; display: flex; gap: 28px; align-items: center; }
+.kit1 .ph1 { flex: 0 0 380px; }
+.kit1 .ph1 { position: relative; border-radius: 10px; overflow: visible; }
+.kit1 .ph1 img { display: block; width: 100%; border-radius: 10px; filter: brightness(1.16) contrast(1.04) saturate(1.04); }
+.kit1 .zm { display: block; margin-top: 16px; width: 240px; height: 150px; border-radius: 10px; border: 4px solid #fff; box-shadow: 0 6px 18px rgba(0,0,0,.28); background: url(../images/kit_curtain_tie_hi.jpg) -624px -230px / 1140px auto no-repeat; filter: brightness(1.16) contrast(1.04) saturate(1.04); }
+.kit1 svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.kit1 .mk { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--ink, #222); color: #fff; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 4px 12px rgba(0,0,0,.3); }
+.kit1 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; flex: 1; }
+.kit1 li { display: flex; gap: 16px; align-items: flex-start; }
+.kit1 li i { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--ink, #222); color: #fff; font-style: normal; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.kit1 li h4 { font-size: 24px; font-weight: 800; margin: 0; }
+.kit1 li p { white-space: nowrap; font-size: 16px; color: var(--sub); line-height: 1.5; margin-top: 4px; }
 .kit .ph { height: 300px; font-size: 18px; }
 .addon .ph, .install .ph { height: 200px; font-size: 16px; padding: 16px; }
 .kit h4, .addon h4, .install h4 { font-size: 24px; font-weight: 800; margin-top: 16px; }
@@ -1059,12 +1076,12 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
   <div class="cp-vs">
     <div class="cp-card">
       <span class="tag">소폭 원단</span>
-      <div class="pic"><div class="ph">사진 필요: 이음선이 보이는 소폭 커튼</div></div>
+      <div class="pic sm"><img src="../images/seam_narrow.jpg" alt="이음선이 보이는 소폭 커튼"><span class="sl">이음선</span></div>
       <ul class="no"><li>원단을 이어 붙여 이음선이 생겨요</li><li>빛이 들면 이음선이 더 도드라져요</li></ul>
     </div>
     <div class="cp-card us">
       <span class="tag">대폭 원단</span>
-      <div class="pic"><div class="ph">사진 필요: 이음선 없는 대폭 커튼 (같은 넓은 창)</div></div>
+      <div class="pic"><img src="../images/seam_wide.jpg" alt="이음선 없는 대폭 커튼"></div>
       <ul class="ok"><li>이음선 없이 한 장으로 매끈하게</li><li>넓은 창에서도 깔끔한 실루엣</li></ul>
     </div>
   </div>
@@ -1092,13 +1109,13 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
   <div class="pgroup">
   <h3 class="gsub"><span class="ck"></span>주름 형태</h3>
   <div class="pleat4">
-    <div><div class="ph">사진 필요: 평주름</div>
+    <div><img class="pimg4" src="../images/pleat_flat.jpg" alt="평주름">
       <h4>평주름</h4><p>기본 주름 형태</p></div>
-    <div><div class="ph">사진 필요: 나비주름</div>
+    <div><img class="pimg4" src="../images/pleat_butterfly.jpg" alt="나비주름">
       <h4>나비주름</h4><p>상단 주름을 두 겹씩 잡은 풍성한 형태</p></div>
-    <div><div class="ph">사진 필요: 평주름 + 형상기억</div>
+    <div><img class="pimg4" src="../images/pleat_flat_memory.jpg" alt="평주름 + 형상기억">
       <h4>평주름 + 형상기억</h4><p>열처리로 세탁 후에도 주름을 유지하는 가공</p></div>
-    <div class="pick"><span class="pick-tag">추천</span><div class="ph">사진 필요: 나비주름 + 형상기억</div>
+    <div class="pick"><span class="pick-tag">추천</span><img class="pimg4" src="../images/pleat_butterfly_memory.jpg" alt="나비주름 + 형상기억">
       <h4>나비주름 + 형상기억</h4><p>나비주름의 풍성함에 형상기억 가공까지 더해,<br>세탁 후에도 주름이 그대로 유지돼요</p></div>
   </div>
   </div>
@@ -1157,9 +1174,16 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
 <section data-sec="13_기본구성품" class="sec">
   <div class="label">In the Box</div>
   <h2 class="h2">기본 구성품</h2>
-  <div class="kit">
-    <div><div class="ph">사진 필요: 커튼 본품 (강화플라스틱핀 장착)</div><h4>커튼</h4><p>강화플라스틱핀이 꽂힌 상태로 발송돼요.</p></div>
-    <div><div class="ph">사진 필요: 커튼 끈</div><h4>커튼 끈</h4><p>커튼을 단정하게 묶어 둘 수 있는 끈</p></div>
+  <div class="kit1">
+    <div class="ph1"><img src="../images/kit_curtain_tie_hi.jpg" alt="커튼 본품과 커튼 끈 2개"></div>
+    <svg viewBox="0 0 700 507" aria-hidden="true"><g fill="none" stroke-linecap="round">
+      <path d="M248 84L404 104M122 278L404 370" stroke="#fff" stroke-width="4.5"/>
+      <path d="M248 84L404 104M122 278L404 370" stroke="#1f1d1a" stroke-width="1.6"/></g>
+      <g fill="#fff" stroke="#1f1d1a" stroke-width="2"><circle cx="248" cy="84" r="6"/><circle cx="122" cy="278" r="6"/></g></svg>
+    <ul>
+      <li><i>1</i><div><h4>커튼</h4><p>강화플라스틱핀이 꽂힌 상태로 발송돼요.</p><span class="zm"></span></div></li>
+      <li><i>2</i><div><h4>커튼 끈 (2개)</h4><p>커튼을 단정하게 묶어 둘 수 있는 끈</p></div></li>
+    </ul>
   </div>
 </section>
 
@@ -1169,7 +1193,7 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
   <p class="body">커튼레일 · 자석 타이백은 기본 상품에 포함되어 있지 않아요.<br>필요하면 추가상품으로 함께 주문해 주세요.</p>
   <div class="addon">
     <div><img class="pimg" src="../images/rail.jpg" alt="커튼레일"><h4>커튼레일</h4><p>4자 ~ 16자<br><small>예) 8자 (130~240cm) · 롤러 32개</small></p></div>
-    <div><div class="ph">사진 필요: 자석 타이백</div><h4>자석 타이백</h4><p>자석으로 간편하게<br>커튼을 묶어 정리</p></div>
+    <div><img class="pimg" src="../images/tieback.jpg" alt="자석 타이백" style="object-fit:contain"><h4>자석 타이백</h4><p style="white-space:nowrap">자석으로 간편하게 커튼을 묶어 정리</p></div>
   </div>
   <div class="notebox"><svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M6.8 12.4l3.4 3.4 7-7.2"/></svg><span>커튼레일 선택 시 <b>설치 부품(피스, 스냅 등)</b>이 함께 발송돼요.</span></div>
 </section>
@@ -1220,6 +1244,7 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
         <li>원사가 굵게 뭉쳐 보이는 슬럽 (원단 고유의 특성)</li>
         <li>미싱실 교체 시 스티치가 끊겼다가 이어지는 부분</li>
         <li>건조한 환경에서 정전기로 원단이 달라붙는 현상</li>
+        <li>접어서 배송되는 제품이라 운송 과정에서 생긴 주름</li>
       </ul></div>
   </div>
 </section>
