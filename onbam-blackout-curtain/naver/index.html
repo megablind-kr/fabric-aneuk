@@ -91,7 +91,7 @@ b, strong { font-weight: 700; }
 .tb-hero .ko { font-size: 30px; font-weight: 300; line-height: 1.5; letter-spacing: -.03em; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
 .tb-hero .en { position: absolute; left: 80px; bottom: 130px; font-size: 118px; font-weight: 500; line-height: 1.04; letter-spacing: -.045em; text-shadow: 0 4px 28px rgba(0,0,0,.4); }
 .tb-hero .sub { position: absolute; left: 82px; bottom: 70px; font-size: 21px; font-weight: 400; letter-spacing: -.01em; opacity: .92; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
-.tb-body { margin: 0 -80px; background: #f8f3e8; padding: 90px 80px 100px; }
+.tb-body { margin: 0 -80px; background: #e6e3da; padding: 90px 80px 100px; }
 .tb-body .meta { font-size: 17px; color: var(--sub); letter-spacing: -.02em; }
 .tb-body h3 { margin-top: 22px; font-size: 44px; font-weight: 600; line-height: 1.4; letter-spacing: -.045em; color: var(--ink); }
 .tb-body h3 .num { font-size: 58px; font-weight: 600; color: var(--accent); letter-spacing: -.04em; }
@@ -396,6 +396,8 @@ b, strong { font-weight: 700; }
 .mcase.card .bxt { margin-top: 26px; font-size: 21px; line-height: 1.6; color: var(--sub); white-space: nowrap; letter-spacing: -.03em; }
 .mcase.card .bxt b { color: var(--warn); font-weight: 800; }
 .mcase.card { margin-top: 40px; }
+#guide.sec { padding-bottom: 50px; }
+.mcase.card.flat, .mcase.card + .mcase.card.flat { background: var(--stone); margin-top: 0; }
 .mcase.card + .mcase.card { margin-top: 15px; }
 .mcase.card .head { border-bottom: 0; padding-bottom: 0; }
 .mcase.card .mphoto { margin: 26px 64px 10px; }   .mcase.card .mrule div { border-color: #e9e1cd; }
@@ -664,9 +666,9 @@ html { background: #fff; }
 .topnote .ship { border-top-color: rgba(70,55,40,.16); color: #9a8e80; }
 .topnote .ship span + span { border-left-color: rgba(70,55,40,.16); }
 .topnote .ship b { color: var(--ink); }
-.hero::after { background: linear-gradient(to top, #f8f3e8 0%, rgba(248,243,232,.85) 30%, rgba(248,243,232,0) 100%); height: 360px; }
+.hero::after { background: linear-gradient(to top, #e6e3da 0%, rgba(230,227,218,.85) 30%, rgba(230,227,218,0) 100%); height: 360px; }
 .hero .kr { display: inline-block; margin-top: 30px; padding: 12px 34px 12px calc(34px + .18em); border-radius: 99px; background: #7d6d63; color: #fff; font-size: 24px; letter-spacing: .14em; }
-.hero-band { background: #f8f3e8; color: var(--ink); padding-top: 30px; }
+.hero-band { background: #e6e3da; color: var(--ink); padding-top: 30px; }
 .hero-band .quote { color: #9a8e80; }
 .feat .ico svg { stroke: #5b534b; }
 .feat .ico svg polygon { stroke: #dacfbb; }
@@ -676,7 +678,7 @@ html { background: #fff; }
 .fsec .fbar { border-color: rgba(0,0,0,.18) !important; }
 .fsec .fbar .tag { background: var(--ink) !important; color: #fff !important; }
 .fsec .fbar .t { color: var(--ink) !important; }
-.sec.dark, .cp-gif { background: #f8f3e8; color: var(--ink); }
+.sec.dark, .cp-gif { background: #e6e3da; color: var(--ink); }
 .sec.dark.cp-rest { background: #fbf8f0; }
 .dark .body, .dark .sub { color: var(--sub); }
 .cphdr { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid #dacfbb; font-size: 20px; color: #8d8174; letter-spacing: 0; }
@@ -707,16 +709,11 @@ html { background: #fff; }
 
 .cp-vs.pin .zoom { box-shadow: 0 8px 22px rgba(0,0,0,.22); }
 .cp-top { padding-bottom: 80px; }
-:root { --stone: #f8f3e8; --stone-2: #f5eee0; }
-.topnote, .trusttop, .sec.stone, .fab.alt, .gbanner-wrap { background: #f8f3e8; }
-.topnote { background: linear-gradient(180deg, #1c1714 0%, #2b231c 100%); color: #fbf9f4; }
-.topnote .label { color: #b9a28a; }
-.topnote p { color: rgba(244,236,226,.72); }
-.topnote .ship { border-top-color: rgba(244,236,226,.22); color: rgba(244,236,226,.6); }
-.topnote .ship span + span { border-left-color: rgba(244,236,226,.22); }
-.topnote .ship b { color: #fbf9f4; }
-.fsec { background: linear-gradient(180deg, #f8f3e8 0%, #f6f0e3 100%) !important; }
-.sec.dark.cp-rest { background: #f8f3e8; }
+:root { --stone: #e6e3da; --stone-2: #dedbd1; }
+.topnote, .trusttop, .sec.stone, .fab.alt, .gbanner-wrap { background: #e6e3da; }
+.topnote { background: #e6e3da; }
+.fsec { background: linear-gradient(180deg, #e6e3da 0%, #f6f0e3 100%) !important; }
+.sec.dark.cp-rest { background: #e6e3da; }
 .dark .ph { background: repeating-linear-gradient(45deg, #f7f2e6, #f7f2e6 14px, #f3ecda 14px, #f3ecda 28px); border-color: #cfc0a5; color: #8d8174; }
 
 /* ===== Photo Review Event ===== */
@@ -862,24 +859,7 @@ const RAILS = [
   <div class="ship"><span>주문 당일 제외 <b>5영업일 이내 발송</b></span><span>주말 · 공휴일 제외</span></div>
 </section>
 
-<section data-sec="02_브랜드신뢰" class="sec" style="padding: 0 80px;">
-  <div class="tb-hero">
-    <p class="ko">중간 유통 없이<br>공장에서 직접 만들어<br>집까지 배송해드립니다.</p>
-    <div class="en">From Factory<br>to Home</div>
-    <p class="sub">Made-to-measure curtains, directly from our own factory.</p>
-  </div>
-  <div class="tb-body">
-    <div class="meta">ANEUK FABRIC</div>
-    <h3>누적 시공 <span data-gif="install"><span class="num" id="cntInstall">22,000</span><span class="num plus">+</span></span><span class="u">가구</span><br>공장에서 직접 만드는 <span class="br">커튼 브랜드</span></h3>
-    <hr>
-    <p>우리 집 창에 꼭 맞는 커튼,<br>제작부터 배송까지 <b>직영 공장</b>에서 책임집니다.</p>
-    <p>원단 재단과 봉제, 주름 가공까지<br><b>숙련된 작업자의 손</b>을 거쳐 <b>1cm 단위로 맞춤 제작</b>됩니다.</p>
-    <p>중간 유통 없이 <b>공장에서 직접</b> 만드는 만큼<br>합리적인 가격과 <b>1:1 전문가 상담</b>으로 안내해드립니다.</p>
-    <div class="tb-photos"><img src="../images/trust_p1.jpg" alt="원사"><img src="../images/trust_p2.jpg" alt="봉제"><img src="../images/trust_p3.jpg" alt="원단"></div>
-  </div>
-</section>
-
-<section data-sec="03_메인비주얼" class="sec full hero simple">
+<section data-sec="02_메인비주얼" class="sec full hero simple">
   <div class="relative">
     <img src="../images/01_ivory_night.jpg" alt="">
   </div>
@@ -891,7 +871,7 @@ const RAILS = [
   </div>
 </section>
 
-<section data-sec="03_메인비주얼" class="hero-band">
+<section data-sec="02_메인비주얼" class="hero-band">
   <p class="quote">Total darkness, warm night.<br><span>“빛은 막고, 온기는 지키는 우리 집의 밤”</span></p>
   <h3>100% 암막부터 <b>방풍 · 방온 · 방한까지</b></h3>
   <div class="feats">
@@ -911,6 +891,23 @@ const RAILS = [
       <div class="ico"><svg viewBox="0 0 80 80"><polygon points="40,4 71,22 71,58 40,76 9,58 9,22"/><path d="M40 20 V60 M23 30 L57 50 M23 50 L57 30"/><path d="M34 24 L40 29 L46 24 M34 56 L40 51 L46 56"/></svg></div>
       <h4>Cold Block</h4><p>겨울 한기를 차단</p>
     </div>
+  </div>
+</section>
+
+<section data-sec="03_브랜드신뢰" class="sec" style="padding: 0 80px;">
+  <div class="tb-hero">
+    <p class="ko">중간 유통 없이<br>공장에서 직접 만들어<br>집까지 배송해드립니다.</p>
+    <div class="en">From Factory<br>to Home</div>
+    <p class="sub">Made-to-measure curtains, directly from our own factory.</p>
+  </div>
+  <div class="tb-body">
+    <div class="meta">ANEUK FABRIC</div>
+    <h3>누적 시공 <span data-gif="install"><span class="num" id="cntInstall">22,000</span><span class="num plus">+</span></span><span class="u">가구</span><br>공장에서 직접 만드는 <span class="br">커튼 브랜드</span></h3>
+    <hr>
+    <p>우리 집 창에 꼭 맞는 커튼,<br>제작부터 배송까지 <b>직영 공장</b>에서 책임집니다.</p>
+    <p>원단 재단과 봉제, 주름 가공까지<br><b>숙련된 작업자의 손</b>을 거쳐 <b>1cm 단위로 맞춤 제작</b>됩니다.</p>
+    <p>중간 유통 없이 <b>공장에서 직접</b> 만드는 만큼<br>합리적인 가격과 <b>1:1 전문가 상담</b>으로 안내해드립니다.</p>
+    <div class="tb-photos"><img src="../images/trust_p1.jpg" alt="원사"><img src="../images/trust_p2.jpg" alt="봉제"><img src="../images/trust_p3.jpg" alt="원단"></div>
   </div>
 </section>
 
@@ -1176,7 +1173,7 @@ const RAILS = [
     </dl>
   </div>
 
-  <div class="mcase card">
+  <div class="mcase card flat">
     <div class="head"><span class="ck"></span><h3>창문에만 설치할 때</h3></div>
     <div class="mphoto" data-photo="window"></div>
     <dl class="mrule">
@@ -1185,7 +1182,7 @@ const RAILS = [
     </dl>
   </div>
 
-  <div class="mcase card">
+  <div class="mcase card flat">
     <div class="head"><span class="s hand">Tip</span><h3>커튼 박스가 있는 경우</h3></div>
     <div class="bx">
       <div class="mphoto" data-photo="box"></div>
