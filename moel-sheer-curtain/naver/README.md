@@ -34,7 +34,7 @@ MOEL(모엘) 시어(쉬폰) 커튼의 네이버 스마트스토어 상세페이�
 2. [`02_메인비주얼.jpg`](sections/02_메인비주얼.jpg) · GIF [`02_메인비주얼.gif`](sections/02_메인비주얼.gif)
 3. [`03_브랜드신뢰.jpg`](sections/03_브랜드신뢰.jpg) · GIF [`03_브랜드신뢰.gif`](sections/03_브랜드신뢰.gif)
 5. [`03-3_리얼설치샷.jpg`](sections/03-3_리얼설치샷.jpg) · GIF [`03-3_리얼설치샷.gif`](sections/03-3_리얼설치샷.gif)
-6. [`03-4_포토후기이벤트.jpg`](sections/03-4_포토후기이벤트.jpg)
+6. [`03-4_포토후기이벤트.jpg`](sections/03-4_포토후기이벤트.jpg) (이전 디자인: [`_v1`](sections/03-4_포토후기이벤트_v1.jpg))
 7. [`04-2_주문가이드배너.jpg`](sections/04-2_주문가이드배너.jpg) · GIF [`04-2_주문가이드배너.gif`](sections/04-2_주문가이드배너.gif)
 8. [`04_주문방법.jpg`](sections/04_주문방법.jpg)
 9. [`05_컬렉션소개.jpg`](sections/05_컬렉션소개.jpg)
