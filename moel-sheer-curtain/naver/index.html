@@ -601,13 +601,14 @@ body.final .todo { display: none; }
 
 /* ===== Photo Review Event ===== */
 /* photo review event (simple) */
-.evs { background: #e2e2e2; color: #1a1a1a; }
+.evs { background: #fff; color: #1a1a1a; }
+.evs .top { background: #3fa56b; color: #fff; }
 .evs .top { text-align: center; padding: 84px 80px 90px; display: block; }
-.evs .tag { font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: #1a1a1a; }
-.evs .tag u { text-decoration: none; display: inline-block; width: 1px; height: 18px; background: #999; margin: 0 14px; vertical-align: -2px; }
-.evs .tag span { font-weight: 300; color: #555; letter-spacing: .02em; }
-.evs .lead { font-size: 26px; font-weight: 300; letter-spacing: -.04em; color: #333; margin-top: 36px; }
-.evs .big { font-size: 76px; font-weight: 700; line-height: 1.22; letter-spacing: -.05em; margin-top: 12px; }
+.evs .tag { font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: #fff; }
+.evs .tag u { text-decoration: none; display: inline-block; width: 1px; height: 18px; background: rgba(255,255,255,.55); margin: 0 14px; vertical-align: -2px; }
+.evs .tag span { font-weight: 300; color: rgba(255,255,255,.85); letter-spacing: .02em; }
+.evs .lead { font-size: 26px; font-weight: 300; letter-spacing: -.04em; color: rgba(255,255,255,.92); margin-top: 36px; }
+.evs .big { font-size: 76px; font-weight: 700; line-height: 1.22; letter-spacing: -.05em; margin-top: 12px;  color: #fff; }
 .evs .wallet { position: relative; width: 440px; height: 280px; margin: 56px auto 0; text-align: left; }
 .evs .wallet .back { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; border-radius: 18px; background: #e1f7ec; }
 .evs .wallet .wc { position: absolute; left: 28px; right: 28px; top: 0; height: 190px; border-radius: 16px; background: linear-gradient(135deg, #2c2c2c, #0e0e0e); }
@@ -618,14 +619,15 @@ body.final .todo { display: none; }
 .evs .wallet .amt { position: absolute; right: 26px; bottom: 20px; text-align: right; color: #fff; }
 .evs .wallet .amt small { display: block; font-size: 22px; font-weight: 300; line-height: 1; margin-bottom: 2px; }
 .evs .wallet .amt b { display: block; font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
-.evs .how { background: #cdcdcd; padding: 80px 80px 90px; }
+.evs .how { background: linear-gradient(135deg, #3a3a3a, #222); color: #fff; padding: 56px 80px 60px; }
 .evs .how h3 { font-size: 32px; font-weight: 700; letter-spacing: -.04em; }
-.evs .how p { font-size: 23px; font-weight: 300; line-height: 1.85; letter-spacing: -.04em; margin-top: 26px; }
-.evs .how p b { font-weight: 700; }
+.evs .how p { color: rgba(255,255,255,.88); font-size: 23px; font-weight: 300; line-height: 1.85; letter-spacing: -.04em; margin-top: 26px; }
+.evs .how p b { font-weight: 700; color: #fff; }
+.evs .how p b.g { color: #3de062; }
 .evs .how .best { margin-top: 0; padding-left: 38px; position: relative; }
-.evs .how .best i { position: absolute; left: 0; top: -2px; font-style: normal; font-size: 26px; color: #1a1a1a; }
-.evs .how ul { margin-top: 38px; padding-top: 30px; border-top: 1px solid rgba(0,0,0,.18); list-style: none; }
-.evs .how li { font-size: 16px; line-height: 1.7; color: #555; letter-spacing: -.03em; padding-left: 14px; position: relative; }
+.evs .how .best i { position: absolute; left: 0; top: -2px; font-style: normal; font-size: 26px; color: #fff; }
+.evs .how ul { margin-top: 38px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.22); list-style: none; }
+.evs .how li { font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.62); letter-spacing: -.03em; padding-left: 14px; position: relative; }
 .evs .how li::before { content: '·'; position: absolute; left: 2px; }
 
 .ev { --e-bg: #aeb4c2; --e-text: #565d70; --e-line: #d6dbe6; --e-alt: #dfe4ee; --e-base: #edf0f6; --e-dark: #4c5165; --e-key: #efe6a6; --e-acc: #8f98ad; background: var(--e-base); color: #3a4052; }
@@ -930,7 +932,7 @@ const LIMIT = { maxHeight: 260, maxSingle: 240 };
   <div class="how">
     <h3>참여 방법</h3>
     <p>스마트스토어에 <b>포토리뷰를 등록</b>하신 후, <b>네이버 톡톡</b>으로 보내주시면 됩니다.</p>
-    <p class="best"><i>★</i><b>베스트 리뷰</b>로 선정되면(매달 10명) <b>10,000P를 추가 적립</b>해 드려요.</p>
+    <p class="best"><i>★</i><b class="g">베스트 리뷰</b>로 선정되면(매달 10명) <b class="g">10,000P</b><b>를 추가 적립</b>해 드려요.</p>
     <ul>
       <li>당첨 포인트는 네이버페이 &gt; 선물함에서 확인하실 수 있습니다.</li>
       <li>남겨주신 후기 글 및 사진 &amp; 영상은 마케팅 용도로 사용될 수 있습니다.</li>
