@@ -551,6 +551,22 @@ body.final .todo { display: none; }
 .reel .num.l { left: 0; } .reel .num.r { right: 0; }
 .reel .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* klalab 스타일: 좌측 타이틀 + 우측 가로 카드 자동 슬라이드 + 하단 진행바 */
+/* real install grid */
+[hidden] { display: none !important; }
+.rg { position: relative; height: 900px; overflow: hidden; background: #5a5048; }
+.rg .rbg { position: absolute; inset: 0; }
+.rg .rbg img { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); max-width: none; object-fit: cover; filter: blur(26px) brightness(.8) saturate(.9); opacity: 0; }
+.rg .rtx { position: absolute; left: 80px; right: 80px; top: 70px; text-align: center; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.3); }
+.rg .rtx b { display: inline-block; padding: 7px 22px 8px; border: 1.5px solid rgba(255,255,255,.85); border-radius: 999px; font-size: 17px; font-weight: 500; letter-spacing: .16em; line-height: 1.2; text-shadow: none; }
+.rg .rtx h3 { font-size: 64px; font-weight: 300; line-height: 1.1; letter-spacing: -.05em; margin-top: 22px; }
+.rg .rtx h3 b { display: inline; padding: 0; border: 0; font-size: inherit; font-weight: 800; letter-spacing: inherit; line-height: inherit; }
+.rg .rtx p { font-size: 23px; font-weight: 300; line-height: 1.4; letter-spacing: -.03em; margin-top: 16px; opacity: .92; }
+.rg .rcard { position: absolute; left: 80px; top: 340px; width: 700px; height: 466px; box-shadow: 0 18px 44px rgba(0,0,0,.28); }
+.rg .rp { position: relative; height: 100%; background: #2a2420; overflow: hidden; }
+.rg .rp .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: linear-gradient(0deg, rgba(20,14,10,.72), rgba(20,14,10,0)); }
+.rg .rq { position: absolute; left: 32px; right: 32px; bottom: 30px; z-index: 2; text-align: right; font-size: 26px; font-weight: 300; line-height: 1.45; letter-spacing: -.03em; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.4); opacity: 0; }
+.rg .rp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; opacity: 0; }
+
 .reel-sec { padding: 0; }
 .reelcard { position: relative; background: #fff; color: var(--ink); padding: 110px 0 90px; }
 .reelcard h3 { position: absolute; left: 80px; top: 110px; width: 220px; padding: 0; font-size: 36px; font-weight: 300; line-height: 1.3; }
@@ -693,6 +709,12 @@ html { background: #fff; }
 .cp-top { padding-bottom: 80px; }
 :root { --stone: #f8f3e8; --stone-2: #f5eee0; }
 .topnote, .trusttop, .sec.stone, .fab.alt, .gbanner-wrap { background: #f8f3e8; }
+.topnote { background: linear-gradient(180deg, #1c1714 0%, #2b231c 100%); color: #fbf9f4; }
+.topnote .label { color: #b9a28a; }
+.topnote p { color: rgba(244,236,226,.72); }
+.topnote .ship { border-top-color: rgba(244,236,226,.22); color: rgba(244,236,226,.6); }
+.topnote .ship span + span { border-left-color: rgba(244,236,226,.22); }
+.topnote .ship b { color: #fbf9f4; }
 .fsec { background: linear-gradient(180deg, #f8f3e8 0%, #f6f0e3 100%) !important; }
 .sec.dark.cp-rest { background: #f8f3e8; }
 .dark .ph { background: repeating-linear-gradient(45deg, #f7f2e6, #f7f2e6 14px, #f3ecda 14px, #f3ecda 28px); border-color: #cfc0a5; color: #8d8174; }
@@ -840,7 +862,24 @@ const RAILS = [
   <div class="ship"><span>주문 당일 제외 <b>5영업일 이내 발송</b></span><span>주말 · 공휴일 제외</span></div>
 </section>
 
-<section data-sec="02_메인비주얼" class="sec full hero simple">
+<section data-sec="02_브랜드신뢰" class="sec" style="padding: 0 80px;">
+  <div class="tb-hero">
+    <p class="ko">중간 유통 없이<br>공장에서 직접 만들어<br>집까지 배송해드립니다.</p>
+    <div class="en">From Factory<br>to Home</div>
+    <p class="sub">Made-to-measure curtains, directly from our own factory.</p>
+  </div>
+  <div class="tb-body">
+    <div class="meta">ANEUK FABRIC</div>
+    <h3>누적 시공 <span data-gif="install"><span class="num" id="cntInstall">22,000</span><span class="num plus">+</span></span><span class="u">가구</span><br>공장에서 직접 만드는 <span class="br">커튼 브랜드</span></h3>
+    <hr>
+    <p>우리 집 창에 꼭 맞는 커튼,<br>제작부터 배송까지 <b>직영 공장</b>에서 책임집니다.</p>
+    <p>원단 재단과 봉제, 주름 가공까지<br><b>숙련된 작업자의 손</b>을 거쳐 <b>1cm 단위로 맞춤 제작</b>됩니다.</p>
+    <p>중간 유통 없이 <b>공장에서 직접</b> 만드는 만큼<br>합리적인 가격과 <b>1:1 전문가 상담</b>으로 안내해드립니다.</p>
+    <div class="tb-photos"><img src="../images/trust_p1.jpg" alt="원사"><img src="../images/trust_p2.jpg" alt="봉제"><img src="../images/trust_p3.jpg" alt="원단"></div>
+  </div>
+</section>
+
+<section data-sec="03_메인비주얼" class="sec full hero simple">
   <div class="relative">
     <img src="../images/01_ivory_night.jpg" alt="">
   </div>
@@ -852,7 +891,7 @@ const RAILS = [
   </div>
 </section>
 
-<section data-sec="02_메인비주얼" class="hero-band">
+<section data-sec="03_메인비주얼" class="hero-band">
   <p class="quote">Total darkness, warm night.<br><span>“빛은 막고, 온기는 지키는 우리 집의 밤”</span></p>
   <h3>100% 암막부터 <b>방풍 · 방온 · 방한까지</b></h3>
   <div class="feats">
@@ -875,28 +914,16 @@ const RAILS = [
   </div>
 </section>
 
-<section data-sec="03_브랜드신뢰" class="sec" style="padding: 0 80px;">
-  <div class="tb-hero">
-    <p class="ko">중간 유통 없이<br>공장에서 직접 만들어<br>집까지 배송해드립니다.</p>
-    <div class="en">From Factory<br>to Home</div>
-    <p class="sub">Made-to-measure curtains, directly from our own factory.</p>
-  </div>
-  <div class="tb-body">
-    <div class="meta">ANEUK FABRIC</div>
-    <h3>누적 시공 <span data-gif="install"><span class="num" id="cntInstall">22,000</span><span class="num plus">+</span></span><span class="u">가구</span><br>공장에서 직접 만드는 <span class="br">커튼 브랜드</span></h3>
-    <hr>
-    <p>우리 집 창에 꼭 맞는 커튼,<br>제작부터 배송까지 <b>직영 공장</b>에서 책임집니다.</p>
-    <p>원단 재단과 봉제, 주름 가공까지<br><b>숙련된 작업자의 손</b>을 거쳐 <b>1cm 단위로 맞춤 제작</b>됩니다.</p>
-    <p>중간 유통 없이 <b>공장에서 직접</b> 만드는 만큼<br>합리적인 가격과 <b>1:1 전문가 상담</b>으로 안내해드립니다.</p>
-    <div class="tb-photos"><img src="../images/trust_p1.jpg" alt="원사"><img src="../images/trust_p2.jpg" alt="봉제"><img src="../images/trust_p3.jpg" alt="원단"></div>
-  </div>
-</section>
-
-<section data-sec="03-3_리얼설치샷" class="reel-sec">
+<section data-sec="03-3_리얼설치샷" class="rg" data-gif="real">
+  <div class="rbg"><img src="../images/01_ivory_real.jpg" alt=""><img src="../images/02_beige_real.jpg" alt=""><img src="../images/03_gray_real.jpg" alt=""><img src="../images/04_pink_real.jpg" alt=""><img src="../images/05_blue_real.jpg" alt=""><img src="../images/06_coolblue_real.jpg" alt=""><img src="../images/07_mint_real.jpg" alt=""><img src="../images/08_darkgray_real.jpg" alt=""></div>
+  <div class="rtx"><b>CHOICE</b><h3>설치 후, <b>달라진 집</b></h3><p>수많은 선택을 받은 온밤 커튼</p></div>
+  <div class="rcard"><div class="rp"><img src="../images/01_ivory_real.jpg" alt=""><img src="../images/02_beige_real.jpg" alt=""><img src="../images/03_gray_real.jpg" alt=""><img src="../images/04_pink_real.jpg" alt=""><img src="../images/05_blue_real.jpg" alt=""><img src="../images/06_coolblue_real.jpg" alt=""><img src="../images/07_mint_real.jpg" alt=""><img src="../images/08_darkgray_real.jpg" alt=""><i class="shade"></i><span class="rq">&ldquo;햇살이 부드럽게 들어와서 거실이 한결 밝아졌어요.&rdquo;</span><span class="rq">&ldquo;색감이 사진보다 더 고급스러워요.&rdquo;</span><span class="rq">&ldquo;주름이 예쁘게 잡혀서 설치하고 나니 분위기가 달라졌어요.&rdquo;</span><span class="rq">&ldquo;은은한 핑크라 포근한 느낌이에요.&rdquo;</span><span class="rq">&ldquo;차분한 블루라 안방에 딱이에요.&rdquo;</span><span class="rq">&ldquo;낮에도 확실히 어두워서 잠이 잘 와요.&rdquo;</span><span class="rq">&ldquo;민트 색이 생각보다 은은하고 예뻐요.&rdquo;</span><span class="rq">&ldquo;빛이 거의 안 들어와서 푹 잘 수 있어요.&rdquo;</span></div></div>
+  <div hidden>
   <div class="reelcard">
     <h3>유저들의 <b>리얼 설치샷</b></h3>
     <p><span class="hl">온밤 커튼</span>을 <span class="pick">픽!</span> 한 유저들의 시공 사진들입니다.</p>
     <div class="reel" id="reel" data-gif="reel"><div class="bar"><i id="reelBar"></i></div></div>
+  </div>
   </div>
 </section>
 
@@ -918,7 +945,6 @@ const RAILS = [
     </ul>
   </div>
 </section>
-
 
 <section data-sec="04_주문방법" class="sec stone">
   <div class="label">How to Order</div>
@@ -1012,7 +1038,7 @@ const RAILS = [
   <div class="cp-head">
     <div class="cphdr"><span>check point 01</span><b>onbam</b></div>
     <h4>100% 암막</h4>
-    <p>빛이 새어 들어오지 않아 한낮에도<br>깊고 조용한 밤을 만들어요.</p>
+    <p>빛이 새어 들어오지 않아 한낮에도 깊고 조용한 밤을 만들어요.</p>
   </div>
   <div class="cp-big">
     <div class="bigpic"><img src="../images/01_ivory_day.jpg" alt="커튼을 열었을 때"><span class="btag">열었을 때</span></div>
@@ -1022,7 +1048,7 @@ const RAILS = [
   <div class="cp-head">
     <div class="cphdr"><span>check point 02</span><b>onbam</b></div>
     <h4>방풍 · 방온 · 방한</h4>
-    <p>창으로 들어오는 찬 바람과 한기는 막고,<br>실내의 온기는 지켜줘요.</p>
+    <p>창으로 들어오는 찬 바람과 한기는 막고, 실내의 온기는 지켜줘요.</p>
   </div>
   <div class="cp-trio">
 <div><svg viewBox="0 0 80 80"><path d="M14 30 H44 a8 8 0 1 0 -8 -8 M14 42 H58 a8 8 0 1 1 -8 8 M14 54 H36"/></svg><h5>방풍</h5><p>창틈으로 들어오는<br>찬 바람을 막아요</p></div><div><svg viewBox="0 0 80 80"><rect x="35" y="12" width="10" height="38" rx="5"/><circle cx="40" cy="58" r="9"/><path d="M40 24 V58"/></svg><h5>방온</h5><p>실내 온기가<br>밖으로 새지 않게</p></div><div><svg viewBox="0 0 80 80"><path d="M40 10 V70 M14 25 L66 55 M14 55 L66 25"/><path d="M33 17 L40 24 L47 17 M33 63 L40 56 L47 63"/></svg><h5>방한</h5><p>겨울 창가의 한기를<br>차단해요</p></div>
@@ -1399,7 +1425,14 @@ const RAILS = [
     });
   }
 
-  const ANIMS = { reel: { loop: 12, pose: reelPose }, install: { loop: 5, pose: countPose, still: 1 }, cta: { loop: 2.4, pose: ctaPose }, measure: { loop: 8, pose: measurePose, still: .44 } };
+  function realPose(t) {
+    const M = 8, u = t * M, k = Math.floor(u) % M, x = ease(clamp01((u - Math.floor(u) - .72) / .28));
+    document.querySelectorAll('.rg .rbg img, .rg .rp img, .rg .rq').forEach((el, i) => {
+      const j = i % M; el.style.opacity = j === k ? 1 - x : j === (k + 1) % M ? x : 0;
+    });
+  }
+
+  const ANIMS = { real: { loop: 16, pose: realPose, still: 0 }, reel: { loop: 12, pose: reelPose }, install: { loop: 5, pose: countPose, still: 1 }, cta: { loop: 2.4, pose: ctaPose }, measure: { loop: 8, pose: measurePose, still: .44 } };
   if (HASH.has('frame')) {
     const [i, n] = HASH.get('frame').split('/').map(Number), only = HASH.get('anim');
     for (const [k, an] of Object.entries(ANIMS)) an.pose(!only || only === k ? i / n : 1);
