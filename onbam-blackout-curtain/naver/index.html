@@ -1404,18 +1404,23 @@ const RAILS = [
   }
 
 
-  const REEL = COLORS.map(c => `${c.code}_${c.key}_real`);  // images/<코드>_<key>_real.jpg
+  const REEL = Array.from({length: 15}, (_, i) => 'reel/r' + String(i + 1).padStart(2, '0'));  // images/reel/rNN.jpg (고객 시공 사진)
   const reelEl = document.getElementById('reel');
   reelEl.insertAdjacentHTML('beforeend', REEL.map(n => `<div class="slide"><img src="${PHOTO}${n}.jpg" alt="설치 사진"></div>`).join(''));
-  const N = REEL.length, HOLD = .6;   // 한 장당 정지 비율(나머지는 이동)
+  const N = REEL.length, HOLD = .6, SH = 320, GAP = 18;   // 한 장당 정지 비율(나머지는 이동), 슬라이드 높이·간격
+  const ASP = [1.333, 1.333, 1.372, 1.333, 1.333, 1.333, 1.047, 1.224, 1.673, 1.333, 1.333, 1.333, 1.0, 1.333, 1.0];   // 사진별 가로/세로 비율 → 슬라이드 가로폭 = 높이 × 비율
+  const SW = ASP.map(a => Math.round(SH * Math.min(1, a))), POS = [];   // 최대 가로 = 세로(SH), 넘으면 양옆 크롭
+  let L = 0; SW.forEach((w, i) => { POS[i] = L; L += w + GAP; });
+  const slides = [...reelEl.querySelectorAll('.slide')];
+  slides.forEach((el, i) => { el.style.width = SW[i] + 'px'; el.style.height = SH + 'px'; });
   function reelPose(t) {
-    const u = t * N, k = Math.floor(u), f = u - k;
-    const s = k + ease(clamp01((f - HOLD) / (1 - HOLD)));
-    const bar = document.getElementById('reelBar'), w = 550 / N;
-    bar.style.width = w + 'px'; bar.style.transform = `translateX(${(s % N) * w}px)`;
-    reelEl.querySelectorAll('.slide').forEach((el, i) => {
-      const d = ((i - s + 1) % N + N) % N - 1;                       // -1 ≤ d < N-1 (왼쪽 끝으로 나가면 오른쪽 끝에서 재등장)
-      el.style.transform = `translateX(${d * 268}px)`;
+    const u = t * N, k = Math.floor(u) % N, f = u - Math.floor(u);
+    const shift = POS[k] + ease(clamp01((f - HOLD) / (1 - HOLD))) * (SW[k] + GAP);
+    const bar = document.getElementById('reelBar'), w = 550 / N, s = k + ease(clamp01((f - HOLD) / (1 - HOLD)));
+    bar.style.width = w + 'px'; bar.style.transform = `translateX(${s * w}px)`;
+    slides.forEach((el, i) => {
+      const x = ((POS[i] - shift + 500) % L + L) % L - 500;          // 왼쪽 끝으로 나가면 오른쪽 끝에서 재등장
+      el.style.transform = `translateX(${x}px)`;
     });
   }
 
